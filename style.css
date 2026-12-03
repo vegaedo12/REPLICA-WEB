@@ -1,0 +1,601 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+body {
+  background-color: #f4f5f7; /* El fondo gris clarito de toda la web */
+}
+
+/*PARTE SUPERIOR DE LA WEB*/
+
+.barra-superior {
+  background-color: #ffffff; /* Fondo blanco */
+  border-bottom: 5px solid #19b36b; /* La línea verde de abajo */
+  padding: 0px 30px; /* Espacio interior*/
+  
+  /* LA MAGIA PARA PONERLO EN FILA: */
+  display: flex;
+  justify-content: space-between; /* Empuja izquierda, centro y derecha a los extremos */
+  align-items: center; /* Los alinea todos al centro en vertical */
+
+}
+
+/*TRABAJAMOS LOS 2 ENLACES DE LA IZQUIERDA DE LA WEB*/
+.menu-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Separa los enlaces entre sí */
+  font-family: 'Poppins', sans-serif;
+      font-weight: 200; 
+    font-size: 15px;
+}
+
+/* El enlace activo (Área personal) en verde */
+.menu-izquierda a.enlace-activo {
+  text-decoration: none;
+    color: #19b36b;
+}
+
+.menu-izquierda a {
+  text-decoration: none; /* Esta línea quita el subrayado azul de todos los enlaces */
+  color: #666666; 
+}
+
+/* Cuando pasas el ratón por encima de cualquier enlace */
+.menu-izquierda a:hover {
+  color: #19b36b;
+}
+
+
+/*TRABAJAMOS EL LOGO CENTRAL DE LA WEB*/
+/* Tamaño del logo del centro */
+.logo img {
+  height: 70px; 
+}
+
+
+/* TRABAJAMOS LOS ICONOS DE LA DERECHA (DE LA PARTE SUPERIOR DE LA WEB) */
+.menu-derecha {
+  display: flex;
+  align-items: center;
+  gap: 13px; /* Separa los iconos entre sí */
+  color: #555555;
+
+}
+
+/*ajustamos tamaños y líneas separadoras*/
+.icono-campana { 
+    height: 50px;
+}
+
+.icono-correo { 
+    height: 50px;
+}
+
+.icono-usuario {
+  background-color: #e9ecef; /* Fondo gris del círculo */
+  color: #333333;
+  width: 75px;
+  height: 65px;
+}
+
+.icono-modoOscuro { 
+    height: 50px;
+}
+
+.separador {
+  width: 1px;               /* Grosor fino de la línea */
+  height: 35px;             /* Altura fija para todas las barras */
+  background-color: #D1D1D1;
+}
+
+/*DESPLEGABLE ICONO CAMPANA*/
+.notificaciones-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icono-campana {
+  cursor: pointer;
+}
+
+/* Caja desplegable oculta por defecto */
+.desplegable-notificaciones {
+  display: none;
+  position: absolute;
+  top: 75px;
+  right: -10px;
+  width: 340px;
+  min-height: 400px;
+  min-width: 400px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 6px 6px;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.desplegable-notificaciones.activo {
+  display: block;
+}
+
+/* Cabecera con el título */
+.notif-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.notif-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+}
+
+/* Zona central vacía con texto en cursiva gris */
+.notif-vacio {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.notif-vacio p {
+  margin: 0;
+  font-style: italic;
+  color: #888888;
+  font-size: 14px;
+}
+
+/*DESPLEGABLE ICONO CORREO*/
+.correo-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icono-correo {
+  cursor: pointer;
+}
+
+/* Caja desplegable oculta por defecto */
+.desplegable-notificaciones {
+  display: none;
+  position: absolute;
+  top: 75px;
+  right: -10px;
+  width: 340px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 6px 6px;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.desplegable-notificaciones.activo {
+  display: block;
+}
+
+/* Cabecera con el título */
+.notif-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.notif-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+}
+
+/* Zona central vacía con texto en cursiva gris */
+.notif-vacio {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.notif-vacio p {
+  margin: 0;
+  font-style: italic;
+  color: #888888;
+  font-size: 14px;
+}
+
+/*DESPLEGABLE ICONO USUARIO*/
+.usuario-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icono-usuario {
+  cursor: pointer;
+}
+
+/* Caja desplegable oculta por defecto */
+.desplegable-notificaciones {
+  display: none;
+  position: absolute;
+  top: 85px;
+  right: -10px;
+  width: 240px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 6px 6px;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.desplegable-notificaciones.activo {
+  display: block;
+}
+
+/* Cabecera con el título */
+.notif-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.notif-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+}
+
+/* Zona central vacía con texto en cursiva gris */
+.notif-vacio {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.notif-vacio p {
+  margin: 0;
+  font-style: italic;
+  color: #888888;
+  font-size: 14px;
+}
+
+/*PARTE INFERIOR A LA CABECERA DE LA WEB*/
+
+
+/* Botón con forma de semicírculo a la derecha */
+.btn-cajon-lateral {
+  position: fixed;
+  right: 0;
+  top: 90px; 
+  width: 40px;
+  height: 48px;
+  background-color: #f8f9fa;
+  border: 1.5px solid #00a651; /* Borde verde */
+  border-radius: 50px 0 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+
+.btn-cajon-lateral:hover {
+  background-color: #19b36b; 
+}
+
+.btn-cajon-lateral:hover svg {
+  color: #ffffff;
+}
+
+
+
+.btn-cajon-lateral svg {
+  width: 20px;
+  height: 20px;
+  color: #1f2937;
+}
+
+/* Panel lateral oculto fuera de la pantalla por la derecha */
+.panel-lateral-derecho {
+  position: fixed;
+  top: 80px; 
+  right: -400px;
+  width: 400px;
+  height: calc(100vh - 70px);
+  background-color: #ffffff;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  z-index: 950;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Clase que lo desliza hacia dentro */
+.panel-lateral-derecho.abierto {
+  right: 0;
+}
+
+.panel-lateral-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-cerrar-lateral {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #333;
+}
+
+/*Contenido del panel lateral*/
+.caja-avisos {
+  margin-top: 50px;
+  height: 350px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #f2f2ed;
+  border: 1px solid #e2e2dc; 
+}
+
+.titulo-avisos {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border-bottom: 2.7px solid #19b36b;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.texto-vacio {
+  font-style: italic;
+  color: #888888;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+/* TÍTULO PRINCIPAL: Área personal */
+.titulo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  color: #161822;
+  text-align: center;
+  margin-top: 60px;
+  margin-bottom: 20px;
+}
+
+/* RECUADRO CREMA EXTERIOR */
+.contenidos {
+  background-color: #F7F7F3;
+  border: 1px solid #E5E5E5;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin: 0 70px 40px 70px;
+  padding: 35px 45px; 
+  margin-top: 38px;
+}
+
+/* TÍTULO "Mis cursos" CON LÍNEA VERDE */
+.titulo-recuadro {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: #161822;
+  border-bottom: 2px solid #19b36b;
+  padding-bottom: 10px;
+  margin-bottom: 25px;
+  margin-top: -15px;
+  margin-left: -20px;
+  margin-right: -20px;
+}
+
+
+/* RECUADRO BLANCO INTERIOR */
+.cursos-disponibles {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  padding: 25px 30px;
+  min-height: 600px; /* longitud del recuadro */
+  margin-left: -20px; 
+  margin-right: -20px;
+  position: relative;
+  margin-height: 20px; 
+}
+
+.titulo-interno {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #161822;
+  margin-left: 5px;
+  margin-bottom: 18px;
+}
+
+/* BARRA DE FILTROS WEB */
+.barra-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 20; 
+}
+
+.grupo-filtro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grupo-filtro label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  margin-left: 5px;
+  color: #6E717A;
+}
+
+.desplegable {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: #161822;
+  background-color: #FFFFFF;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  padding: 6px 10px;
+  min-width: 195px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.desplegable:focus {
+  border-color: #19b36b;
+  box-shadow: 0 0 0 3px rgba(25, 179, 107, 0.25);
+}
+
+.desplegable:disabled {
+  background-color: #FAFAFA;
+  border-color: #D9D9D9;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.boton-aplicar {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #161822;
+  background-color: #EBEBEB;
+  border: 1px solid #19b36b;
+  border-radius: 4px;
+  padding: 7px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.boton-aplicar:hover {
+  background-color: #D4D4D4;
+}
+
+/* RECUADRO DE LA BARRA DE FILTROS */
+.caja-interna-cursos {
+  background-color: #F8F9FA;  
+  border: 1px solid #E5E5E5;  
+  border-radius: 10px;       
+  padding: 25px;            
+  min-height: 120px;         
+  width: 100%;  
+  margin-left: -10px;              
+  box-sizing: border-box;     
+  margin-top: -100px;             
+  min-height: 90px;          
+  
+  
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+
+/* REJILLA DE 4 COLUMNAS (4 arriba y 3 abajo) */
+.grid-cursos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 tarjetas por fila */
+  gap: 20px;                             /* Separación entre tarjetas */
+  margin-top: 25px;
+}
+
+/* TARJETA INDIVIDUAL */
+.tarjeta-curso {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.tarjeta-curso:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* IMAGEN SUPERIOR DE LA TARJETA */
+.tarjeta-imagen {
+  width: 100%;
+  height: 150px;
+  background-color: #F4F5F7;
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.tarjeta-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* CONTENIDO DE TEXTO */
+.tarjeta-cuerpo {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tarjeta-titulo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #161822;
+  margin-bottom: 10px;
+}
+
+/* PÍLDORA VERDE */
+.etiqueta-categoria {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #18985A;
+  background-color: #E7F7EE;
+  border: 1px solid #BCEAD1;
+  border-radius: 9px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+-
+
+/* ADAPTACIÓN A PANTALLAS MÁS PEQUEÑAS */
+@media (max-width: 1200px) {
+  .grid-cursos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .grid-cursos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Efecto al pasar el cursor por encima del título */
+.tarjeta-titulo {
+  transition: color 0.2s ease;
+}
+
+.tarjeta-titulo:hover {
+  color: #19b36b;              /* El mismo verde de tu web */
+  text-decoration: underline;  /* Añade el subrayado */
+}

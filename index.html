@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+
+</head>
+
+
+<body>
+<!-- PARTE SUPERIOR DE LA WEB -->
+    <header class="barra-superior">
+         
+    <!-- Zona 1: Izquierda (Enlaces) -->
+    <nav class="menu-izquierda">
+      <a href="#">Página Principal</a>
+      <a href="#" class="enlace-activo">Área personal</a>
+    </nav>
+
+    <!-- Zona 2: Centro (Logo) -->
+      <div class="logo">
+      <img src="img/logo.png" alt="Logo FPS">
+    </div>
+
+    <!-- Zona 3: Derecha (Iconos y perfil) -->
+
+    <div class="menu-derecha">
+
+
+        <!-- Icono de notificaciones -->
+<div class="notificaciones-contenedor">
+    <img class="icono-campana" id="btnCampana" src="img/campana.png" alt="Notificaciones">
+
+    <div class="desplegable-notificaciones" id="panelNotificaciones">
+      <div class="notif-header">
+        <h3>Notificaciones</h3>
+      </div>
+
+      <div class="notif-vacio">
+        <p>Aquí se mostrarán tus notificaciones</p>
+      </div>
+    </div>
+  </div>
+
+       <!-- Icono de correo -->
+ <div class="correo-contenedor">
+    <img class="icono-correo" id="btnCorreo" src="img/correo.png" alt="Correo">
+
+    <div class="desplegable-notificaciones" id="panelCorreo">
+      <div class="notif-header">
+        <h3>Correo</h3>
+      </div>
+      <div class="notif-vacio">
+        <p>Aquí se mostrarán tus correos</p>
+      </div>
+    </div>
+  </div>
+
+  <span class="separador"></span>
+
+  <!-- Icono de usuario -->
+ <div class="usuario-contenedor">
+   <img class="icono-usuario" id="btnUsuario" src="img/usuario.png" alt="Usuario">
+
+    <div class="desplegable-notificaciones" id="panelPerfil">
+      <div class="notif-header">
+        <h3>Perfil</h3>
+      </div>
+      <div class="notif-vacio">
+        <p>Aquí se mostrarán tus información de perfil</p>
+      </div>
+    </div>
+  </div>
+
+
+  <span class="separador"></span>
+
+  <!-- ICONO MIDO OSCURO -->
+  <img class="icono-modoOscuro" src="img/modoOscuro.png" alt="Modo Oscuro">
+</div>
+
+
+    </header>
+
+
+  <!-- PARTE PRINCIPAL DE PÁGINA (debajo de la barra superior) -->
+  <main class="contenido-principal">
+   
+
+    <!-- Botón flotante lateral derecho -->
+<button class="btn-cajon-lateral" id="btnCajonLateral" aria-label="Abrir panel lateral">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="19" y1="12" x2="5" y2="12"></line>
+    <polyline points="12 19 5 12 12 5"></polyline>
+  </svg>
+</button>
+
+<!-- Panel lateral que se despliega desde la derecha al pulsar el botón flotante lateral -->
+<aside class="panel-lateral-derecho" id="panelLateralDerecho">
+  <div class="panel-lateral-header">
+    <button class="btn-cerrar-lateral" id="btnCerrarLateral">&times;</button>
+  </div>
+  <div class="panel-lateral-contenido">
+
+    <div class="caja-avisos">
+    <h3 class="titulo-avisos">Avisos recientes</h3>
+     <p class="texto-vacio">Aquí se mostrarán tus avisos</p>
+  </div>
+  
+</aside>
+
+<!-- TÍTULO WEB -->
+
+<h3 class="titulo">Área personal</h3>
+
+<!-- RECUADROS DE CONTENIDOS -->
+<div class="contenidos">
+  <h3 class="titulo-recuadro">Mis cursos</h3>
+
+  <!-- ÚNICO RECUADRO BLANCO CON TODO DENTRO -->
+  <div class="cursos-disponibles">
+    <h2 class="titulo-interno">Mis cursos</h2>
+
+     <!-- Filtros web -->
+    <div class="barra-filtros">
+      <div class="grupo-filtro">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" class="desplegable">
+          <option value="nombre">Nombre del curso</option>
+          <option value="fecha">Fecha de matricula</option>
+        </select>
+      </div>
+
+      <div class="grupo-filtro">
+        <label for="mostrar">Cursos a mostrar</label>
+        <select id="mostrar" class="desplegable">
+          <option value="vigentes">Solo cursos vigentes</option>
+          <option value="todos">Todos los cursos</option>
+        </select>
+      </div>
+
+      <div class="grupo-filtro">
+        <label for="sentido">Sentido</label>
+        <select id="sentido" class="desplegable" disabled>
+          <option value="asc">Ascendente</option>
+          <option value="desc">Descendente</option>
+        </select>
+      </div>
+
+      <button type="button" class="boton-aplicar">Aplicar</button>
+    </div>
+
+ <!-- Caja que recubre los filtros -->
+      <div class="caja-interna-cursos"> </div>
+
+
+
+    <!--  TARJETAS DE CURSOS -->
+
+    <div class="grid-cursos">
+
+  <!-- ==================== TARJETA 1 ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/imgCurso1.png" alt="Comenzamos">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Comenzamos</h3>
+      <span class="etiqueta-categoria">Sinergia Lifelong Learning</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 2 ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso2.png" alt="Curso 2">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Entornos de desarrollo</h3>
+      <span class="etiqueta-categoria">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma - Distancia</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 3 ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso3.png" alt="Curso 3">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Información general</h3>
+      <span class="etiqueta-categoria">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma - Distancia</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 4 ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso4.png" alt="Curso 4">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Lenguaje de marcas y sistemas de gestión de información</h3>
+      <span class="etiqueta-categoria">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma - Distancia</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 5 (Fila de abajo) ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso5.png" alt="Curso 5">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Orientación psicopedagógica</h3>
+      <span class="etiqueta-categoria">Sinergia Lifelong Learning</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 6 (Fila de abajo) ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso6.png" alt="Curso 6">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Programación</h3>
+      <span class="etiqueta-categoria">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma - Distancia</span>
+    </div>
+  </article>
+
+  <!-- ==================== TARJETA 7 (Fila de abajo) ==================== -->
+  <article class="tarjeta-curso">
+    <div class="tarjeta-imagen">
+      <img src="img/curso7.png" alt="Curso 7">
+    </div>
+    <div class="tarjeta-cuerpo">
+      <h3 class="tarjeta-titulo">Sinergia Skills</h3>
+      <span class="etiqueta-categoria">Sinergia Lifelong Learning</span>
+    </div>
+  </article>
+
+</div>
+
+
+</main>
+
+
+<!-- CÓDIGOS JAVASCRIPT -->
+
+<!-- POP-UP SÍMBOLO CAMPANA -->
+<script>
+  const btnCampana = document.getElementById('btnCampana');
+  const panelNotificaciones = document.getElementById('panelNotificaciones');
+
+  btnCampana.addEventListener('click', (e) => {
+    e.stopPropagation();
+    panelNotificaciones.classList.toggle('activo');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panelNotificaciones.contains(e.target) && e.target !== btnCampana) {
+      panelNotificaciones.classList.remove('activo');
+    }
+  });
+</script>
+
+<!-- POP-UP SÍMBOLO CORREO -->
+<script>
+  const btnCorreo = document.getElementById('btnCorreo');
+  const panelCorreo = document.getElementById('panelCorreo');
+
+  btnCorreo.addEventListener('click', (e) => {
+    e.stopPropagation();
+    panelCorreo.classList.toggle('activo');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panelCorreo.contains(e.target) && e.target !== btnCorreo) {
+      panelCorreo.classList.remove('activo');
+    }
+  });
+</script>
+
+<!-- POP-UP PERFIL -->
+<script>
+  const btnUsuario = document.getElementById('btnUsuario');
+  const panelPerfil = document.getElementById('panelPerfil');
+
+  btnUsuario.addEventListener('click', (e) => {
+    e.stopPropagation();
+    panelPerfil.classList.toggle('activo');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panelPerfil.contains(e.target) && e.target !== btnUsuario) {
+      panelPerfil.classList.remove('activo');
+    }
+  });
+</script>
+
+
+<!-- FLECHA DESPLEGABLE PARTE SUPERIOR DERECHA -->
+<script>
+const btnCajonLateral = document.getElementById('btnCajonLateral');
+const panelLateralDerecho = document.getElementById('panelLateralDerecho');
+const btnCerrarLateral = document.getElementById('btnCerrarLateral');
+
+btnCajonLateral.addEventListener('click', () => {
+  panelLateralDerecho.classList.add('abierto');
+});
+
+btnCerrarLateral.addEventListener('click', () => {
+  panelLateralDerecho.classList.remove('abierto');
+});
+</script>
+
+
+
+</body>
+
+
+</html>
+
+
